@@ -1,0 +1,13 @@
+# Minimal CI environment: load the champion, score the DVC test set, run pytest.
+# Feast and DuckDB are deliberately absent -- CI never touches the feature store.
+#
+# scikit-learn is PINNED to the version that trained the model on the VM.
+# A mismatch makes MLflow warn (or fail) when it rebuilds the estimator, so this
+# pin is what keeps CI reproducible. Regenerate with scripts/07_freeze_ci_reqs.sh
+dvc[gs]>=3.50
+mlflow>=2.18
+scikit-learn==1.9.1
+pandas>=2.2
+pyarrow>=15.0
+matplotlib>=3.8
+pytest>=8.0

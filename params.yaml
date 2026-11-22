@@ -1,0 +1,29 @@
+# Single source of truth for the pipeline's knobs.
+seed: 42
+
+data:
+  overheat_threshold_c: 90.0    # target: temperature at t+10min >= this value
+  horizon_minutes: 10           # how far ahead we predict
+  overlap_prefer: v0            # which export wins in the 30-min v0/v1 overlap
+
+features:
+  temp_mean_window: 15min       # (t-15min, t]
+  vib_std_window: 5min          # (t-5min, t], null if < 2 readings
+  rpm_lag_minutes: 10           # exact-match lag, null if that minute is absent
+
+split:
+  test_frac: 0.2                # latest 20% of DISTINCT timestamps
+
+feast:
+  entity: machine
+  feature_view: machine_sensor_features
+  feature_service: overheat_model_v1
+  retrieval_batch_size: 10000   # caps peak RAM on the point-in-time join
+
+mlflow:
+  experiment: oppe1-overheat
+  registered_model: overheat-predictor
+  alias: champion
+  grid:
+    C: [0.01, 0.1, 1.0, 10.0]
+    class_weight: [null, balanced]

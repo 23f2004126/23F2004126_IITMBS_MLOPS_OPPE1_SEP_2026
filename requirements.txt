@@ -1,0 +1,10 @@
+# Full environment for the GCP VM (training + feature store + DVC).
+dvc[gs]>=3.50
+mlflow>=2.18
+feast[duckdb]>=0.40
+scikit-learn>=1.4
+pandas>=2.2
+pyarrow>=15.0
+matplotlib>=3.8
+pytest>=8.0
+tabulate>=0.9
