@@ -9,10 +9,11 @@ set -euo pipefail
 MLFLOW_HOME="${MLFLOW_HOME:-$HOME/mlflow}"
 mkdir -p "$MLFLOW_HOME/artifacts"
 
+IP=$(curl -s -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/access-configs/0/external-ip)
 nohup mlflow server \
   --backend-store-uri "sqlite:///${MLFLOW_HOME}/mlflow.db" \
   --artifacts-destination "${MLFLOW_HOME}/artifacts" \
-  --serve-artifacts --host 0.0.0.0 --port 5000 \
+  --serve-artifacts --host 0.0.0.0 --port 5000 --allowed-hosts "${IP}:5000,${IP},localhost:5000" \
   > "$HOME/mlflow.log" 2>&1 &
 
 sleep 20
