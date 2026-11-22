@@ -1,0 +1,67 @@
+name: CI
+
+# Deliverable 6: triggered on every pull request targeting main.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write   # cml comment create needs this
+
+jobs:
+  evaluate-champion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: iterative/setup-cml@v2
+
+      - name: Install CI dependencies
+        run: pip install -q -r requirements-ci.txt
+
+      # ---- Fetch the DVC-tracked test set from the GCS remote ----
+      # The `gcshttp` remote reads the same bucket over public HTTPS, so CI
+      # needs no service-account key. Swap to `-r gcsremote` and add a
+      # GCP_SA_KEY secret if the bucket must stay private.
+      - name: dvc pull test data
+        run: |
+          dvc pull data/test.csv -r gcshttp
+          echo "rows: $(( $(wc -l < data/test.csv) - 1 ))"
+
+      # ---- Load models:/overheat-predictor@champion and score it ----
+      - name: Evaluate champion
+        env:
+          MLFLOW_TRACKING_URI: ${{ vars.MLFLOW_TRACKING_URI }}
+        run: python src/evaluate.py
+
+      # ---- One sanity test per feature, recomputed from raw rows ----
+      - name: pytest feature sanity tests
+        run: |
+          set -o pipefail
+          pytest -q 2>&1 | tee reports/pytest.txt
+
+      - name: Post CML report on the pull request
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo
+            echo '### Feature sanity tests'
+            echo '```'
+            tail -n 15 reports/pytest.txt
+            echo '```'
+          } >> reports/report.md
+          cml comment create reports/report.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evaluation-reports
+          path: reports/
