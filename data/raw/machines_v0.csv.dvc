@@ -1,0 +1,5 @@
+outs:
+- md5: 07324d0f1743b99121ae9368925e8153
+  size: 1734393
+  hash: md5
+  path: machines_v0.csv

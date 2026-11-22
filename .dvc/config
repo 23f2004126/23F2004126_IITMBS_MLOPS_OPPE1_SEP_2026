@@ -1,0 +1,6 @@
+[core]
+    remote = gcsremote
+['remote "gcsremote"']
+    url = gs://mlops-oppe1-23f2004126/dvcstore
+['remote "gcshttp"']
+    url = https://storage.googleapis.com/mlops-oppe1-23f2004126/dvcstore
