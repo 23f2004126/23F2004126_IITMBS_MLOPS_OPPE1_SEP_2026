@@ -1,0 +1,8 @@
+{
+  "iteration": 2,
+  "runs": 9,
+  "best_run": "iter2-logreg_C0.01_wbalanced",
+  "precision_1": 0.535909,
+  "recall_1": 0.949275,
+  "f1_1": 0.685067
+}

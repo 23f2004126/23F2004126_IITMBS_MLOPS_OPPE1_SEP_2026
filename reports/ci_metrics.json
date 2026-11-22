@@ -1,0 +1,9 @@
+{
+  "precision_1": 0.5359090909090909,
+  "recall_1": 0.9492753623188406,
+  "f1_1": 0.6850668216153399,
+  "test_rows": 19675,
+  "positives_in_test": 1242,
+  "positive_rate": 0.063126,
+  "model_uri": "models:/overheat-predictor@champion"
+}

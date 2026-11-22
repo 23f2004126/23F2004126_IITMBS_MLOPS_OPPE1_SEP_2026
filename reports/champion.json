@@ -1,0 +1,10 @@
+{
+  "experiment": "oppe1-overheat",
+  "total_runs": 18,
+  "registered_model": "overheat-predictor",
+  "version": "1",
+  "alias": "champion",
+  "champion_run": "iter2-logreg_C0.01_wbalanced",
+  "champion_iteration": 2,
+  "champion_f1_1": 0.685067
+}

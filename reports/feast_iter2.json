@@ -1,0 +1,20 @@
+{
+  "iteration": 2,
+  "feature_service": "overheat_model_v1",
+  "retrieved_rows": 90149,
+  "rows_after_null_drop": 90149,
+  "train_rows": 70474,
+  "test_rows": 19675,
+  "train_positive_rate": 0.057723,
+  "test_positive_rate": 0.063126,
+  "columns": [
+    "machine_id",
+    "event_timestamp",
+    "overheat_10",
+    "split",
+    "temp_mean_15",
+    "vib_std_5",
+    "rpm_change_10"
+  ],
+  "batch_size": 10000
+}
