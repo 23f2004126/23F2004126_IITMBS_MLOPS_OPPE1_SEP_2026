@@ -156,3 +156,5 @@ token with only `repo` scope cannot create or update files under
 authenticates as the compute service account, which lacks
 `storage.buckets.getIamPolicy`. The binding was applied from Cloud Shell as the
 project owner instead.
+
+**5. MLflow refused CI requests with HTTP 403 "Invalid Host header - possible DNS rebinding attack detected".** MLflow 3.x validates the Host header against `--allowed-hosts`, which defaults to localhost and private IPs only. GitHub Actions reaches the server on the public IP, so that address must be named explicitly at startup.
